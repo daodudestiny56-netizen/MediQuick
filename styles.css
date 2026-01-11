@@ -1,0 +1,710 @@
+:root {
+  /* Color Palette - Modern Medical / Clean */
+  --primary-hue: 210; /* Blue */
+  --accent-error: #ff4757;
+  --accent-success: #2ed573;
+
+  --bg-color: #f0f4f8;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+
+  --card-hover: rgba(255, 255, 255, 0.8);
+
+  --font-heading: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* High-Contrast Emergency Mode Variables */
+body.emergency-mode {
+  --bg-color: #000000;
+  --glass-bg: rgba(0, 0, 0, 0.8);
+  --glass-border: #ffd32a; /* High vis yellow */
+  --glass-shadow: none;
+
+  --text-main: #ffd32a; /* High vis yellow */
+  --text-muted: #fffa65;
+
+  --card-hover: #333;
+  --accent-error: #ff0000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-color);
+  background-image: radial-gradient(
+      at 0% 0%,
+      rgba(74, 144, 226, 0.3) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 100% 100%, rgba(255, 107, 107, 0.3) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.emergency-mode {
+  background-image: none; /* Strip distractions */
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 80px; /* Space for footer */
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 30px;
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cross {
+  color: var(--accent-error);
+  font-size: 1.8rem;
+}
+
+.emergency-btn {
+  background: transparent;
+  border: 2px solid var(--accent-error);
+  color: var(--accent-error);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.9rem;
+  animation: pulse-red 2s infinite;
+}
+
+body.emergency-mode .emergency-btn {
+  border-color: #ffd32a;
+  color: #ffd32a;
+  animation: none;
+  background: #333;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 71, 87, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+  }
+}
+
+/* Grid & Cards */
+.sop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.sop-card {
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sop-card:hover {
+  transform: translateY(-5px);
+  background: var(--card-hover);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+}
+
+.sop-card h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.sop-card p {
+  color: var(--text-muted);
+}
+
+/* Guide View */
+.view {
+  display: block;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.hidden-view {
+  display: none;
+}
+
+.hero-text {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 10px 20px;
+}
+
+/* Search Bar */
+.search-container {
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#search-bar:focus {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+/* Location Panel */
+#location-panel {
+    margin: 15px auto;
+    padding: 15px;
+    max-width: 400px;
+    text-align: left;
+    font-size: 0.9rem;
+    animation: fadeIn 0.4s ease;
+}
+
+.hidden-panel {
+    display: none;
+}
+
+.loc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 5px;
+}
+
+#refresh-loc {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.small-btn {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+#hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+#back-btn {
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  border: 1px solid var(--text-main);
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* SOP Details & Typewriter */
+.sop-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.typewriter-text {
+  font-family: inherit;
+  border-right: 2px solid var(--text-main);
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--text-main);
+  }
+}
+
+/* Steps & Animation */
+.instruction-img {
+    width: 60%;
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 16px;
+    border: 2px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s ease;
+}
+
+.instruction-img:hover {
+    transform: scale(1.02);
+}
+
+.step-container {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+  margin-bottom: 25px;
+  padding: 20px;
+  border-left: 5px solid var(--accent-success);
+}
+
+.step-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-number {
+  font-weight: 900;
+  font-size: 2rem;
+  opacity: 0.3;
+  margin-bottom: 5px;
+}
+
+.step-content {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* CPR Rhythm Visualizer */
+.cpr-metronome {
+  width: 100px;
+  height: 100px;
+  background: var(--accent-error);
+  border-radius: 50%;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  animation: cpr-beat 0.54s infinite; /* ~110 BPM (60/110 = 0.545) */
+}
+
+@keyframes cpr-beat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 20px rgba(255, 71, 87, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+  }
+}
+
+/* Footer Status */
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 40px;
+  padding: 20px;
+}
+
+/* Guide Controls */
+.guide-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#voice-btn {
+    padding: 10px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--text-main);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+#voice-btn.speaking {
+    background: var(--accent-success);
+    color: white;
+    border-color: var(--accent-success);
+    animation: pulse-green 1s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 213, 115, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+}
+
+/* Triage Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.hidden-modal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    background: #fff; /* Fallback */
+    background: var(--glass-bg);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+#triage-question {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    margin-top: 10px;
+}
+
+.triage-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.triage-btn {
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s;
+    flex: 1;
+}
+
+.triage-btn:active {
+    transform: scale(0.95);
+}
+
+.yes-btn {
+    background: var(--accent-success);
+    color: white;
+}
+
+.no-btn {
+    background: var(--accent-error);
+    color: white;
+}
+
+.triage-trigger {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 2px solid var(--text-main);
+    background: rgba(255,255,255,0.2);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* Global SOS Float */
+.sos-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--accent-error);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 10px 25px rgba(255, 71, 87, 0.5);
+    z-index: 1000;
+    animation: pulse-sos 2s infinite;
+    cursor: pointer;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+.sos-icon {
+    font-size: 1.5rem;
+}
+
+.sos-text {
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+@keyframes pulse-sos {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+    50% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile Optimization */
+/* Mobile Optimization - High Performance */
+/* Mobile Optimization - High Performance */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 10px 15px;
+        padding-bottom: 120px; /* More space for scroll & SOS button */
+    }
+
+    /* Header adjustments */
+    .header {
+        padding: 10px 15px;
+        backdrop-filter: blur(20px);
+        margin-bottom: 20px;
+        top: 0;
+        border-radius: 0 0 16px 16px;
+        border-top: none;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .emergency-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    /* Hero Text */
+    #hero-title {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    /* Triage Trigger Mobile */
+    .triage-trigger {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        display: block;
+        margin-top: 15px;
+    }
+
+    /* Grid Layout */
+    .sop-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .sop-card {
+        padding: 15px 20px;
+        display: flex;
+        flex-direction: row; 
+        align-items: center;
+        text-align: left;
+        gap: 15px;
+        min-height: 100px;
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0;
+        min-width: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .sop-card h2 {
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+    }
+    
+    .sop-card p {
+        font-size: 0.9rem;
+    }
+
+    /* Guide View Mobile Controls */
+    .guide-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #back-btn, #voice-btn, #video-btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+
+    #video-btn {
+        border-color: #ff0000;
+        color: #ff0000;
+    }
+
+    .instruction-img {
+        width: 100%; 
+        max-width: 300px;
+    }
+
+    .step-container {
+        padding: 15px;
+        border-left-width: 4px;
+        margin-bottom: 15px;
+    }
+
+    .step-number {
+        font-size: 1.4rem;
+    }
+
+    .step-content {
+        font-size: 1.1rem; 
+    }
+
+    /* SOS Button Mobile Position */
+    .sos-float {
+        bottom: 20px;
+        right: 20px;
+        width: 65px;
+        height: 65px;
+    }
+
+    /* Triage Modal Mobile */
+    .modal-content {
+        width: 95%;
+        padding: 25px 20px;
+    }
+
+    .triage-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .triage-btn {
+        width: 100%;
+        padding: 15px;
+    }
+}
+
+/* Small Foldables / Old Devices */
+@media (max-width: 380px) {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .logo {
+        justify-content: center;
+    }
+
+    .sop-card h2 {
+        font-size: 1.1rem;
+    }
+}
